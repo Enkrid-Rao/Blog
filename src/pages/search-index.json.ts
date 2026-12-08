@@ -12,6 +12,7 @@ function plainText(markdown: string, limit = 700): string {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
     .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
     .replace(/^#{1,6}\s+/gm, ' ')
+    .replace(/^\s*>\s*\[![A-Za-z]+\][^\n]*/gm, ' ')
     .replace(/[>*_`~|-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()

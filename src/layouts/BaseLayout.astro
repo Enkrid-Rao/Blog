@@ -13,6 +13,7 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  reading?: boolean;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
 }
 
@@ -20,6 +21,7 @@ const {
   title = 'rxx — 个人索引',
   description = '数学、代码与文字之间的一些记录。',
   noindex = false,
+  reading = false,
   jsonLd,
 } = Astro.props;
 
@@ -28,7 +30,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
 ---
 
 <!doctype html>
-<html lang="zh-CN" data-theme="obsidian">
+<html lang="zh-CN" data-theme="obsidian" data-reading="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -48,6 +50,16 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     {noindex && <meta name="robots" content="noindex" />}
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
 
+    <noscript>
+      <style>
+        [data-reveal] {
+          opacity: 1 !important;
+          transform: none !important;
+          filter: none !important;
+        }
+      </style>
+    </noscript>
+
     <script is:inline>
       (() => {
         try {
@@ -62,6 +74,24 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
           };
           const meta = document.querySelector('meta[data-theme-color]');
           if (meta) meta.setAttribute('content', colors[theme]);
+
+          const reading = localStorage.getItem('rxx-reading');
+          if (
+            reading === 'standard' ||
+            reading === 'book' ||
+            reading === 'compact' ||
+            reading === 'focus'
+          ) {
+            document.documentElement.dataset.reading = reading;
+          }
+
+          const scale = Number(localStorage.getItem('rxx-reading-scale'));
+          if ([0.9, 1, 1.1, 1.2, 1.3].includes(scale)) {
+            document.documentElement.style.setProperty(
+              '--reading-scale',
+              String(scale)
+            );
+          }
         } catch (_) {}
       })();
     </script>
@@ -70,7 +100,7 @@ const jsonLdText = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : ''
     <a class="skip-link" href="#main">跳到主要内容</a>
     <AmbientBackground />
     <div class="site-shell">
-      <SiteHeader />
+      <SiteHeader reading={reading} />
       <main id="main">
         <slot />
       </main>

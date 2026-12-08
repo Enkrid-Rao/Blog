@@ -7,6 +7,30 @@
   padding-bottom: clamp(96px, 12vw, 140px);
 }
 
+:root {
+  --reading-font: var(--font-sans);
+  --reading-size: 1.06rem;
+  --reading-leading: 1.95;
+  --reading-text: var(--fg-muted);
+}
+
+html[data-reading='book'] {
+  --reading-font: var(--font-reading-serif);
+  --reading-size: 1.1rem;
+  --reading-leading: 2.08;
+  --reading-text: color-mix(in srgb, var(--fg) 78%, var(--fg-muted));
+}
+
+html[data-reading='compact'] {
+  --reading-size: 1rem;
+  --reading-leading: 1.8;
+}
+
+html[data-reading='focus'] {
+  --reading-size: 1.08rem;
+  --reading-leading: 2.02;
+}
+
 .note-tree,
 .note-toc {
   position: sticky;
@@ -194,8 +218,9 @@
 
 .note-prose {
   padding-top: 36px;
-  font-size: clamp(1rem, 1.1vw, 1.06rem);
-  line-height: 1.95;
+  font-family: var(--reading-font);
+  font-size: calc(var(--reading-size) * var(--reading-scale));
+  line-height: var(--reading-leading);
 }
 
 .note-prose > * + * {
@@ -216,23 +241,23 @@
   margin-top: 2.5em;
   padding-bottom: 0.45em;
   border-bottom: 1px solid var(--line);
-  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-size: calc(clamp(1.45rem, 2.2vw, 1.85rem) * var(--reading-scale));
   line-height: 1.35;
 }
 
 .note-prose h3 {
   margin-top: 2.1em;
-  font-size: 1.18rem;
+  font-size: calc(1.18rem * var(--reading-scale));
   line-height: 1.45;
 }
 
 .note-prose h4 {
   margin-top: 1.8em;
-  font-size: 1.02rem;
+  font-size: calc(1.02rem * var(--reading-scale));
 }
 
 .note-prose p {
-  color: var(--fg-muted);
+  color: var(--reading-text);
 }
 
 .note-prose strong {
@@ -265,7 +290,7 @@
 }
 
 .note-prose li {
-  color: var(--fg-muted);
+  color: var(--reading-text);
 }
 
 .note-prose li + li {
@@ -307,6 +332,59 @@
   font-variant-ligatures: contextual;
 }
 
+/* 代码块由 rehype-code-blocks 包一层，带语言标签和复制按钮 */
+.note-prose .code-block {
+  margin: 1.7em 0;
+  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--fg) 5%, var(--bg-soft));
+  overflow: hidden;
+}
+
+.note-prose .code-block__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 9px 6px 14px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--fg) 3%, transparent);
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.note-prose .code-block__copy {
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  transition:
+    color var(--dur-fast) ease,
+    border-color var(--dur-fast) ease,
+    background-color var(--dur-fast) ease;
+}
+
+.note-prose .code-block__copy:hover {
+  color: var(--fg);
+  border-color: var(--line);
+  background: var(--glass);
+}
+
+.note-prose .code-block__copy.is-copied {
+  color: #3f9d74;
+  border-color: color-mix(in srgb, #3f9d74 40%, transparent);
+}
+
+.note-prose .code-block__copy.is-failed {
+  color: #c85b5b;
+}
+
 .note-prose pre {
   margin: 1.6em 0;
   padding: 1.1rem 1.2rem;
@@ -315,9 +393,17 @@
   background: var(--bg-soft);
   overflow-x: auto;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8em;
   line-height: 1.7;
   font-variant-ligatures: contextual;
+}
+
+.note-prose .code-block pre {
+  margin: 0;
+  padding: 1rem 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent !important;
 }
 
 .note-prose pre code {
@@ -327,13 +413,277 @@
   font-size: inherit;
 }
 
+/* 代码高亮：暗色主题用 Shiki 的 dark token，亮色主题保留 light */
+html[data-theme='obsidian'] .note-prose .astro-code span {
+  color: var(--shiki-dark) !important;
+  font-style: var(--shiki-dark-font-style) !important;
+  font-weight: var(--shiki-dark-font-weight) !important;
+  text-decoration: var(--shiki-dark-text-decoration) !important;
+}
+
+html[data-theme='obsidian'] .note-prose .astro-code {
+  color: var(--shiki-dark) !important;
+  background: transparent !important;
+}
+
+/* ── 提示块 ─────────────────────────────────────────────── */
+
+.note-prose .callout {
+  --callout-color: var(--accent);
+  margin: 1.8em 0;
+  padding: 15px 18px 16px;
+  border: 1px solid color-mix(in srgb, var(--callout-color) 26%, var(--line));
+  border-left: 2px solid var(--callout-color);
+  border-radius: 4px 14px 14px 4px;
+  background: color-mix(in srgb, var(--callout-color) 7%, transparent);
+}
+
+.note-prose .callout--note {
+  --callout-color: #7088f0;
+}
+
+.note-prose .callout--tip {
+  --callout-color: #3f9d74;
+}
+
+.note-prose .callout--important {
+  --callout-color: #a879e8;
+}
+
+.note-prose .callout--warning {
+  --callout-color: #d09a34;
+}
+
+.note-prose .callout--caution {
+  --callout-color: #d45f5f;
+}
+
+.note-prose .callout--theorem {
+  --callout-color: #a78bfa;
+}
+
+.note-prose .callout--lemma {
+  --callout-color: #8b9cf5;
+}
+
+.note-prose .callout--corollary {
+  --callout-color: #7fb3e8;
+}
+
+.note-prose .callout--definition {
+  --callout-color: #6f9fdb;
+}
+
+.note-prose .callout--proof {
+  --callout-color: var(--fg-subtle);
+  background: transparent;
+}
+
+.note-prose .callout--example {
+  --callout-color: #4fa77d;
+}
+
+.note-prose .callout--remark {
+  --callout-color: var(--fg-subtle);
+}
+
+.note-prose .callout__title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 7px;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 0.86em;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.note-prose .callout__mark {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--callout-color) 16%, transparent);
+  color: var(--callout-color);
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  line-height: 1;
+}
+
+.note-prose .callout__mark::before {
+  content: 'i';
+}
+
+.note-prose .callout--tip .callout__mark::before {
+  content: '✦';
+}
+
+.note-prose .callout--important .callout__mark::before {
+  content: '!';
+}
+
+.note-prose .callout--warning .callout__mark::before {
+  content: '△';
+}
+
+.note-prose .callout--caution .callout__mark::before {
+  content: '×';
+}
+
+.note-prose .callout--theorem .callout__mark::before {
+  content: 'T';
+}
+
+.note-prose .callout--lemma .callout__mark::before {
+  content: 'L';
+}
+
+.note-prose .callout--corollary .callout__mark::before {
+  content: 'C';
+}
+
+.note-prose .callout--definition .callout__mark::before {
+  content: 'D';
+}
+
+.note-prose .callout--proof .callout__mark::before {
+  content: '∎';
+}
+
+.note-prose .callout--example .callout__mark::before {
+  content: 'e';
+}
+
+.note-prose .callout--remark .callout__mark::before {
+  content: '…';
+}
+
+.note-prose .callout__heading .katex {
+  font-size: 1em;
+}
+
+.note-prose .callout__body > :first-child {
+  margin-top: 0;
+}
+
+.note-prose .callout__body > :last-child {
+  margin-bottom: 0;
+}
+
+.note-prose .callout__body > * + * {
+  margin-top: 0.85em;
+}
+
+.note-prose .callout__body p,
+.note-prose .callout__body li {
+  color: var(--reading-text);
+}
+
+.note-prose .callout__body .katex-display {
+  margin: 1em auto;
+}
+
+.note-prose .callout__body .code-block {
+  margin: 1em 0;
+}
+
+/* ── 标题锚点（由脚本注入） ─────────────────────────────── */
+
+.note-prose h2,
+.note-prose h3,
+.note-prose h4 {
+  position: relative;
+}
+
+.note-prose .heading-anchor {
+  margin-left: 0.4em;
+  border-bottom: 0;
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.56em;
+  font-weight: 400;
+  opacity: 0;
+  transition:
+    opacity var(--dur-fast) ease,
+    color var(--dur-fast) ease;
+}
+
+.note-prose h2:hover .heading-anchor,
+.note-prose h3:hover .heading-anchor,
+.note-prose h4:hover .heading-anchor,
+.note-prose .heading-anchor:focus-visible {
+  opacity: 0.7;
+}
+
+.note-prose .heading-anchor:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .note-prose .heading-anchor {
+    opacity: 0.35;
+  }
+}
+
+/* ── 脚注 / 键盘键 / 标记 ──────────────────────────────── */
+
+.note-prose .footnotes {
+  margin-top: 3em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--line);
+  color: var(--fg-subtle);
+  font-size: 0.78em;
+  line-height: 1.75;
+}
+
+.note-prose .footnotes ol {
+  padding-left: 1.2em;
+  list-style: decimal;
+}
+
+.note-prose .footnotes li + li {
+  margin-top: 0.5em;
+}
+
+.note-prose [data-footnote-ref] {
+  padding: 0 0.12em;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+}
+
+.note-prose kbd {
+  display: inline-block;
+  padding: 0.1em 0.42em;
+  border: 1px solid var(--line-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--bg-soft);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  font-size: 0.78em;
+  line-height: 1.5;
+}
+
+.note-prose mark {
+  padding: 0.05em 0.2em;
+  background: var(--accent-soft);
+  color: var(--fg);
+  border-radius: 3px;
+}
+
 .note-prose table {
   display: block;
   width: 100%;
   margin: 1.7em 0;
   border-collapse: collapse;
   overflow-x: auto;
-  font-size: 0.84rem;
+  font-size: 0.84em;
 }
 
 .note-prose th,
@@ -341,12 +691,12 @@
   padding: 0.62em 0.85em;
   border-bottom: 1px solid var(--line);
   text-align: left;
-  white-space: nowrap;
 }
 
 .note-prose th {
   color: var(--fg);
   font-weight: 500;
+  white-space: nowrap;
   background: color-mix(in srgb, var(--fg) 3.5%, transparent);
 }
 
@@ -589,5 +939,100 @@
   .note-foot__bottom {
     align-items: flex-start;
     flex-direction: column;
+  }
+}
+
+/* ── Reading styles ─────────────────────────────────────── */
+
+html[data-reading='book'] .note-prose {
+  letter-spacing: 0.012em;
+}
+
+html[data-reading='book'] .note-prose .katex-display {
+  margin: 2.1em auto;
+}
+
+html[data-reading='compact'] .note-prose > * + * {
+  margin-top: 1.05em;
+}
+
+html[data-reading='compact'] .note-prose h2 {
+  margin-top: 1.9em;
+}
+
+html[data-reading='compact'] .note-prose h3 {
+  margin-top: 1.55em;
+}
+
+html[data-reading='compact'] .note-prose .katex-display {
+  margin: 1.4em auto;
+}
+
+html[data-reading='compact'] .note-prose .callout {
+  margin: 1.3em 0;
+}
+
+html[data-reading='focus'] .note-tree,
+html[data-reading='focus'] .note-toc {
+  display: none;
+}
+
+html[data-reading='focus'] .note-shell {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+
+html[data-reading='focus'] .note-main {
+  width: 100%;
+}
+
+@media (max-width: 900px) {
+  html[data-reading='focus'] .note-mobile-panel {
+    display: none;
+  }
+}
+
+/* ── Print ──────────────────────────────────────────────── */
+
+@media print {
+  .site-header,
+  .site-footer,
+  .note-tree,
+  .note-toc,
+  .note-mobile-panel,
+  .note-pager,
+  .reading-wrap,
+  .scroll-progress,
+  .skip-link {
+    display: none !important;
+  }
+
+  .note-shell {
+    display: block;
+    padding: 0;
+  }
+
+  .note-main {
+    max-width: none;
+  }
+
+  .note-prose {
+    padding-top: 20px;
+    font-size: 11pt;
+    line-height: 1.7;
+  }
+
+  .note-prose a {
+    color: inherit;
+    border-bottom: 0;
+  }
+
+  .note-prose .callout,
+  .note-prose .code-block {
+    break-inside: avoid;
+  }
+
+  .note-prose .callout {
+    background: transparent;
   }
 }

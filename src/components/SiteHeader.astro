@@ -1,7 +1,13 @@
 ---
 import { site } from '../data/site';
 import ThemeSwitcher from './ThemeSwitcher.astro';
+import ReadingSwitcher from './ReadingSwitcher.astro';
 
+interface Props {
+  reading?: boolean;
+}
+
+const { reading = false } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 function isActive(href: string) {
@@ -42,6 +48,7 @@ function isActive(href: string) {
         </svg>
       </button>
       <ThemeSwitcher />
+      {reading && <ReadingSwitcher />}
       <a class="header-cta" href="/notes">
         开始阅读
         <span class="arrow" aria-hidden="true">↗</span>

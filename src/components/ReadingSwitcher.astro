@@ -1,0 +1,91 @@
+---
+/**
+ * 阅读样式切换器：只在笔记详情页出现。
+ * 真正生效的样式在 src/styles/note.css 中，由 <html data-reading> 驱动。
+ */
+const readingStyles = [
+  { id: 'standard', name: '标准', en: 'Sans', hint: '均衡的正文' },
+  { id: 'book', name: '书卷', en: 'Serif', hint: '衬线，行距更宽' },
+  { id: 'compact', name: '紧凑', en: 'Compact', hint: '一屏读更多' },
+  { id: 'focus', name: '专注', en: 'Focus', hint: '收起两侧栏' },
+];
+---
+
+<div class="reading-wrap" data-reading-wrap>
+  <button
+    class="icon-button reading-trigger"
+    type="button"
+    data-reading-trigger
+    aria-label="阅读样式"
+    title="阅读样式"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="reading-popover"
+  >
+    <span class="reading-glyph" aria-hidden="true">Aa</span>
+  </button>
+
+  <div
+    class="reading-popover"
+    id="reading-popover"
+    data-reading-popover
+    role="dialog"
+    aria-label="阅读样式"
+    hidden
+  >
+    <div class="reading-popover__head">
+      <p class="label">Reading</p>
+      <p class="reading-popover__title">阅读样式</p>
+    </div>
+
+    <div class="reading-styles" role="radiogroup" aria-label="选择阅读样式">
+      {readingStyles.map((style) => (
+        <button
+          class="reading-option"
+          type="button"
+          role="radio"
+          aria-checked="false"
+          data-reading-option={style.id}
+        >
+          <span
+            class={`reading-option__preview reading-option__preview--${style.id}`}
+            aria-hidden="true"
+          >
+            Aa
+          </span>
+          <span class="reading-option__text">
+            <span class="reading-option__name">{style.name}</span>
+            <span class="reading-option__hint">{style.hint}</span>
+          </span>
+          <span class="reading-option__en" aria-hidden="true">{style.en}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="reading-scale">
+      <span class="reading-scale__label">字号</span>
+      <div class="reading-scale__controls">
+        <button
+          class="reading-scale__button"
+          type="button"
+          data-reading-scale-down
+          aria-label="减小字号"
+        >
+          A−
+        </button>
+        <span class="reading-scale__value" data-reading-scale-value aria-live="polite">100%</span>
+        <button
+          class="reading-scale__button"
+          type="button"
+          data-reading-scale-up
+          aria-label="增大字号"
+        >
+          A+
+        </button>
+      </div>
+      <button class="reading-scale__reset" type="button" data-reading-reset>重置</button>
+    </div>
+
+    <p class="reading-popover__note">选择会保存在浏览器本地。</p>
+  </div>
+</div>

@@ -12,13 +12,8 @@ export const site = {
   ],
   now: [
     { index: '01', label: '数论', detail: '二次剩余' },
-    { index: '02', label: '安全', detail: 'CTF 入门' },
-    { index: '03', label: '站点', detail: '正在重建' },
-  ],
-  stats: [
-    { value: '13', label: '篇笔记' },
-    { value: '04', label: '个章节' },
-    { value: '2026.06', label: '最后更新' },
+    { index: '02', label: '数据结构', detail: '线段树' },
+    { index: '03', label: '站点', detail: '阅读样式' },
   ],
   hero: {
     eyebrow: 'RXX / PERSONAL INDEX — 2026',

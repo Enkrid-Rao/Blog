@@ -7,7 +7,19 @@ import { getNotes, readingTime } from '../lib/notes';
 import { posts } from '../data/posts';
 import '../styles/home.css';
 
-const featuredNotes = (await getNotes()).filter((note) => note.data.featured).slice(0, 3);
+const allNotes = await getNotes();
+const featuredNotes = allNotes.filter((note) => note.data.featured).slice(0, 3);
+const stats = [
+  { value: String(allNotes.length).padStart(2, '0'), label: '篇笔记' },
+  {
+    value: String(new Set(allNotes.map((note) => note.data.chapter)).size).padStart(2, '0'),
+    label: '个章节',
+  },
+  {
+    value: String(new Set(allNotes.map((note) => note.data.subject)).size).padStart(2, '0'),
+    label: '个学科',
+  },
+];
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -61,7 +73,7 @@ function chapterTitle(id: string) {
         </div>
 
         <div class="hero-meta" aria-label="站点概览">
-          {site.stats.map((stat) => (
+          {stats.map((stat) => (
             <div class="hero-stat">
               <span class="hero-stat__value">{stat.value}</span>
               <span class="hero-stat__label">{stat.label}</span>

@@ -28,7 +28,7 @@ npx astro check      # 类型检查
 ```
 src/
 ├─ content.config.ts            # 内容集合 schema
-├─ content/notes/**/*.md        # 13 篇数论笔记
+├─ content/notes/**/*.md        # 34 篇笔记（数论 / 线性代数 / 力学 / 数据结构）
 ├─ data/
 │  ├─ site.ts                   # 站点名 / 导航 / hero
 │  ├─ taxonomy.ts               # 学科 / 课程 / 章节元数据
@@ -51,6 +51,8 @@ src/
 
 - 笔记：`/notes` 为课程总览（课程卡 + 最近更新，不放侧栏）；`/notes/[subject]` 按学科列课程；`/notes/[subject]/[course]` 用可折叠章节展示篇目，支持「全部展开 / 收起」和章节锚点。
 - 笔记详情：桌面三栏（课程树 256px / 正文 720px / 本页目录），移动端目录折叠；行间公式不加边框和底色，长公式独立横向滚动。
+- 阅读样式：笔记页页头的 `Aa` 按钮可切换标准 / 书卷 / 紧凑 / 专注四种样式，并可调整字号；偏好存在 `localStorage`。`专注` 会收起两侧栏，正文居中。
+- 正文增强：GitHub 风格提示块（`> [!THEOREM]`、`> [!PROOF]`、`> [!NOTE]` 等）在构建时转成带颜色的卡片；标题悬停出现锚点；代码块带语言标签与复制按钮；亮色主题使用浅色代码高亮。
 - 日志：`/writing` 与 `/writing/[type]`（随笔 / CTF / 项目），详情页 `/writing/[slug]`。
 - 实验室：`/lab`、`/lab/diary`、`/lab/resources`（预留，不实现上传）。
 - 索引：`/tags`、`/tags/[tag]`、`/archive`、`/guide`。
@@ -86,7 +88,7 @@ draft: false
 ## 字体说明
 
 - **JetBrains Mono**：本地优先。`src/styles/global.css` 顶部用 `@font-face` 的 `local(...)` 先找本地安装的字体，找不到再回退到 `public/fonts/jetbrains-mono/*.woff2`。代码统一用 `var(--font-mono)`。
-- **Noto Serif SC**：`public/fonts/noto-serif-sc-display.woff2` 是**仅含显示字符的子集**（Google Fonts `text=` 生成，当前 245 字）。新增标题用到了新汉字后，需要重新生成子集，否则会回退到系统宋体。
+- **Noto Serif SC**：`public/fonts/noto-serif-sc-display.woff2` 是**仅含显示字符的子集**（Google Fonts `text=` 生成，当前 508 字）。新增标题用到了新汉字后，需要重新生成子集，否则会回退到系统宋体。
 
 ## 部署到 Vercel
 

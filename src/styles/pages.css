@@ -192,6 +192,74 @@
   margin-top: clamp(52px, 7vw, 80px);
 }
 
+/* ── Notes: subject groups & topics ───────────────────── */
+
+.subject-group + .subject-group {
+  margin-top: clamp(52px, 7vw, 84px);
+}
+
+.subject-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px 24px;
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.subject-group__title {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.subject-group__meta {
+  margin-left: auto;
+  color: var(--fg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.subject-group__link {
+  flex: none;
+}
+
+.notes-topics {
+  margin-top: clamp(56px, 7vw, 84px);
+}
+
+.notes-topics .tag-cloud {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.tag-cloud--compact {
+  margin-top: 2px;
+  gap: 8px;
+}
+
+.tag-cloud--compact .tag-cloud__item {
+  padding: 7px 12px;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 680px) {
+  .subject-group__meta {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .subject-group__link {
+    margin-left: auto;
+  }
+}
+
 @media (min-width: 681px) {
   .notes-recent .entry-row {
     grid-template-columns: 120px minmax(0, 1fr) 76px;
@@ -972,7 +1040,7 @@ a.filter-chip:hover {
 
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: 16px;
 }
 

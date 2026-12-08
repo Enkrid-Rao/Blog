@@ -106,8 +106,10 @@ function openThemePopover() {
 
 themeTrigger?.addEventListener('click', (event) => {
   event.stopPropagation();
-  if (themePopover?.hidden) openThemePopover();
-  else closeThemePopover();
+  if (themePopover?.hidden) {
+    closeReadingPopover();
+    openThemePopover();
+  } else closeThemePopover();
 });
 
 document.addEventListener('click', (event) => {
@@ -135,6 +137,150 @@ document.querySelectorAll<HTMLElement>('[data-theme-option]').forEach((option) =
     closeThemePopover();
   });
 });
+
+/* ── Reading style ─────────────────────────────────────── */
+
+type ReadingStyle = 'standard' | 'book' | 'compact' | 'focus';
+
+const READING_KEY = 'rxx-reading';
+const READING_SCALE_KEY = 'rxx-reading-scale';
+const READING_STYLES: ReadingStyle[] = ['standard', 'book', 'compact', 'focus'];
+const SCALE_STEPS = [0.9, 1, 1.1, 1.2, 1.3];
+
+const readingWrap = document.querySelector<HTMLElement>('[data-reading-wrap]');
+const readingTrigger = document.querySelector<HTMLButtonElement>('[data-reading-trigger]');
+const readingPopover = document.querySelector<HTMLElement>('[data-reading-popover]');
+const readingOptions = Array.from(
+  document.querySelectorAll<HTMLButtonElement>('[data-reading-option]')
+);
+const scaleValue = document.querySelector<HTMLElement>('[data-reading-scale-value]');
+const scaleDown = document.querySelector<HTMLButtonElement>('[data-reading-scale-down]');
+const scaleUp = document.querySelector<HTMLButtonElement>('[data-reading-scale-up]');
+const scaleReset = document.querySelector<HTMLButtonElement>('[data-reading-reset]');
+
+function readReading(): ReadingStyle {
+  const current = root.dataset.reading as ReadingStyle | undefined;
+  if (current && READING_STYLES.includes(current)) return current;
+  return 'standard';
+}
+
+function readScale(): number {
+  try {
+    const raw = Number(localStorage.getItem(READING_SCALE_KEY));
+    return SCALE_STEPS.includes(raw) ? raw : 1;
+  } catch (_) {
+    return 1;
+  }
+}
+
+let readingScale = readScale();
+
+function syncReadingUI(style: ReadingStyle) {
+  readingOptions.forEach((option) => {
+    option.setAttribute(
+      'aria-checked',
+      String(option.dataset.readingOption === style)
+    );
+  });
+}
+
+function syncScaleUI() {
+  if (scaleValue) scaleValue.textContent = `${Math.round(readingScale * 100)}%`;
+  if (scaleDown) scaleDown.disabled = readingScale <= SCALE_STEPS[0];
+  if (scaleUp) scaleUp.disabled = readingScale >= SCALE_STEPS[SCALE_STEPS.length - 1];
+}
+
+function applyReading(style: ReadingStyle) {
+  root.dataset.reading = style;
+  try {
+    localStorage.setItem(READING_KEY, style);
+  } catch (_) {}
+  syncReadingUI(style);
+}
+
+function applyScale(value: number) {
+  const index = Math.max(
+    0,
+    Math.min(SCALE_STEPS.length - 1, SCALE_STEPS.indexOf(value))
+  );
+  readingScale = SCALE_STEPS[index];
+  root.style.setProperty('--reading-scale', String(readingScale));
+  try {
+    localStorage.setItem(READING_SCALE_KEY, String(readingScale));
+  } catch (_) {}
+  syncScaleUI();
+}
+
+syncReadingUI(readReading());
+syncScaleUI();
+
+function closeReadingPopover() {
+  if (!readingPopover || !readingTrigger) return;
+  readingPopover.hidden = true;
+  readingTrigger.setAttribute('aria-expanded', 'false');
+}
+
+function openReadingPopover() {
+  if (!readingPopover || !readingTrigger) return;
+  readingPopover.hidden = false;
+  readingTrigger.setAttribute('aria-expanded', 'true');
+  const checked = readingOptions.find(
+    (option) => option.getAttribute('aria-checked') === 'true'
+  );
+  (checked ?? readingOptions[0])?.focus({ preventScroll: true });
+}
+
+readingTrigger?.addEventListener('click', (event) => {
+  event.stopPropagation();
+  if (readingPopover?.hidden) {
+    closeThemePopover();
+    openReadingPopover();
+  } else closeReadingPopover();
+});
+
+document.addEventListener('click', (event) => {
+  if (!readingWrap || !readingPopover || readingPopover.hidden) return;
+  if (!readingWrap.contains(event.target as Node)) closeReadingPopover();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeReadingPopover();
+});
+
+readingOptions.forEach((option, index) => {
+  option.addEventListener('click', () => {
+    const style = option.dataset.readingOption as ReadingStyle | undefined;
+    if (!style || !READING_STYLES.includes(style)) return;
+    applyReading(style);
+  });
+
+  option.addEventListener('keydown', (event) => {
+    if (
+      event.key !== 'ArrowDown' &&
+      event.key !== 'ArrowRight' &&
+      event.key !== 'ArrowUp' &&
+      event.key !== 'ArrowLeft'
+    ) {
+      return;
+    }
+    event.preventDefault();
+    const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1;
+    const target =
+      readingOptions[(index + direction + readingOptions.length) % readingOptions.length];
+    target.focus();
+    target.click();
+  });
+});
+
+function stepScale(direction: number) {
+  const next = SCALE_STEPS.indexOf(readingScale) + direction;
+  const clamped = Math.max(0, Math.min(SCALE_STEPS.length - 1, next));
+  applyScale(SCALE_STEPS[clamped]);
+}
+
+scaleDown?.addEventListener('click', () => stepScale(-1));
+scaleUp?.addEventListener('click', () => stepScale(1));
+scaleReset?.addEventListener('click', () => applyScale(1));
 
 /* ── Header state & scroll progress ────────────────────── */
 
@@ -401,3 +547,63 @@ function openHashChapter() {
 
 openHashChapter();
 window.addEventListener('hashchange', openHashChapter);
+
+/* ── Heading anchors ───────────────────────────────────── */
+
+document
+  .querySelectorAll<HTMLElement>('.note-prose h2[id], .note-prose h3[id], .note-prose h4[id]')
+  .forEach((heading) => {
+    const anchor = document.createElement('a');
+    anchor.className = 'heading-anchor';
+    anchor.href = `#${heading.id}`;
+    anchor.setAttribute('aria-label', '链接到本节');
+    anchor.textContent = '#';
+    heading.append(anchor);
+  });
+
+/* ── Code blocks: copy button ──────────────────────────── */
+
+async function copyText(value: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(value);
+      return true;
+    }
+  } catch (_) {}
+
+  try {
+    const field = document.createElement('textarea');
+    field.value = value;
+    field.setAttribute('readonly', '');
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const ok = (
+      document as unknown as { execCommand: (commandId: string) => boolean }
+    ).execCommand('copy');
+    field.remove();
+    return ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+  button.addEventListener('click', async () => {
+    const block = button.closest('.code-block');
+    const code = block?.querySelector('pre code');
+    if (!code) return;
+
+    const ok = await copyText(code.textContent ?? '');
+    const original = button.textContent ?? '复制';
+    button.textContent = ok ? '已复制' : '复制失败';
+    button.classList.toggle('is-copied', ok);
+    button.classList.toggle('is-failed', !ok);
+
+    window.setTimeout(() => {
+      button.textContent = original;
+      button.classList.remove('is-copied', 'is-failed');
+    }, 1600);
+  });
+});
