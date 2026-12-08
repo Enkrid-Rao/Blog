@@ -17,7 +17,7 @@ featured: true
 > 设 $a, b$ 是不全为零的整数。$a, b$ 的公约数中最大的一个称为**最大公约数**，记作 $\gcd(a, b)$；公共倍数中最小的正数称为**最小公倍数**，记作 $\operatorname{lcm}(a, b)$。
 >
 > $$
-> \gcd(a,b) = \max\{d \in \mathbb{Z}_{>0} : d \mid a,\ d \mid b\}.
+> \gcd(a,b) = \max\{d \in \mathbb{Z}_{\text{>}0} : d \mid a,\ d \mid b\}.
 > $$
 
 最大公约数确实存在：公约数都非零且不超过 $\min(|a|,|b|)$，这个集合非空（含 $1$）又有上界，故最大值取得到。约定 $\gcd(a, 0) = |a|$；$a, b$ 全为零时公约数没有上界，故不定义。由定义直接得到 $\gcd(a,b) = \gcd(|a|,|b|) = \gcd(b,a)$，讨论时可以只考虑非负整数。

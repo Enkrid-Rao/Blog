@@ -52,7 +52,7 @@ $$
 ## 带余除法
 
 > [!THEOREM] 定理 1（带余除法）
-> 设 $a \in \mathbb{Z}$，$m \in \mathbb{Z}_{>0}$。存在唯一的一对整数 $q, r$ 使
+> 设 $a \in \mathbb{Z}$，$m \in \mathbb{Z}_{\text{>}0}$。存在唯一的一对整数 $q, r$ 使
 >
 > $$
 > a = qm + r, \qquad 0 \leqslant r < m.

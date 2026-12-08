@@ -14,7 +14,7 @@ featured: false
 带余除法把整数按除以 $n$ 的余数分成 $n$ 类。同余把「余数相同」写成等式，于是整除问题可以像等式一样演算。
 
 > [!DEFINITION] 定义 1（同余）
-> 设 $n \in \mathbb{Z}_{>0}$，$a, b \in \mathbb{Z}$。若 $n \mid (b-a)$，则称 $a$ 与 $b$ **模 $n$ 同余**，记作
+> 设 $n \in \mathbb{Z}_{\text{>}0}$，$a, b \in \mathbb{Z}$。若 $n \mid (b-a)$，则称 $a$ 与 $b$ **模 $n$ 同余**，记作
 >
 > $$
 > a \equiv b \pmod n.
@@ -64,13 +64,13 @@ $$
 ## 四则运算
 
 > [!THEOREM] 定理 2（同余与加减乘）
-> 设 $n \in \mathbb{Z}_{>0}$，$a \equiv b \pmod n$，$c \equiv d \pmod n$，$k \in \mathbb{Z}$，则
+> 设 $n \in \mathbb{Z}_{\text{>}0}$，$a \equiv b \pmod n$，$c \equiv d \pmod n$，$k \in \mathbb{Z}$，则
 >
 > $$
 > a \pm c \equiv b \pm d \pmod n, \qquad ac \equiv bd \pmod n.
 > $$
 >
-> 特别地 $a + k \equiv b + k \pmod n$，$ak \equiv bk \pmod n$，$a^l \equiv b^l \pmod n$（$l \in \mathbb{Z}_{>0}$）。
+> 特别地 $a + k \equiv b + k \pmod n$，$ak \equiv bk \pmod n$，$a^l \equiv b^l \pmod n$（$l \in \mathbb{Z}_{\text{>}0}$）。
 
 证明用整除的线性性。加法：
 
@@ -138,7 +138,7 @@ $$
 > 但约去 $2$ 得到 $1 \equiv 3 \pmod 4$，不成立。原因是 $2$ 与 $4$ 不互素。
 
 > [!THEOREM] 定理 4（消去律）
-> 设 $m \in \mathbb{Z}_{>0}$，$a, b, k \in \mathbb{Z}$。若 $ak \equiv bk \pmod m$，则
+> 设 $m \in \mathbb{Z}_{\text{>}0}$，$a, b, k \in \mathbb{Z}$。若 $ak \equiv bk \pmod m$，则
 >
 > $$
 > a \equiv b \pmod{\frac{m}{\gcd(k,m)}}.
@@ -155,7 +155,7 @@ $$
 消去律的另一种说法是：与模数互素的因子有乘法逆元。
 
 > [!THEOREM] 定理 5（逆元的存在与唯一）
-> 设 $m \in \mathbb{Z}_{>0}$，$\gcd(a,m) = 1$，则在模 $m$ 的意义下存在唯一的整数 $a^{-1}$，使
+> 设 $m \in \mathbb{Z}_{\text{>}0}$，$\gcd(a,m) = 1$，则在模 $m$ 的意义下存在唯一的整数 $a^{-1}$，使
 >
 > $$
 > aa^{-1} \equiv a^{-1}a \equiv 1 \pmod m.

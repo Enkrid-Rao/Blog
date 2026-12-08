@@ -14,7 +14,7 @@ featured: false
 同余是等价关系，把 $\mathbb{Z}$ 划成互不相交的类。
 
 > [!DEFINITION] 定义 1（同余类）
-> 设 $n \in \mathbb{Z}_{>0}$，$i \in \mathbb{Z}$，记
+> 设 $n \in \mathbb{Z}_{\text{>}0}$，$i \in \mathbb{Z}$，记
 >
 > $$
 > \overline{i} = \{x \in \mathbb{Z} : x \equiv i \pmod n\} = \{i + kn : k \in \mathbb{Z}\}.

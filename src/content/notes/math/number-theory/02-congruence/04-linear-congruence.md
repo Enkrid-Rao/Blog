@@ -14,7 +14,7 @@ featured: false
 一次同余方程要解的是
 
 $$
-ax \equiv b \pmod m \quad (m \in \mathbb{Z}_{>0}),
+ax \equiv b \pmod m \quad (m \in \mathbb{Z}_{\text{>}0}),
 $$
 
 即找整数 $x$ 使 $m \mid (ax - b)$。写成等式，就是存在整数 $y$ 使
@@ -26,7 +26,7 @@ $$
 这是二元一次不定方程，§1.2 已经给出它的完整解法。这里把结论翻译成同余的语言。
 
 > [!DEFINITION] 定义 1（线性同余式）
-> 设 $a, b \in \mathbb{Z}$，$m \in \mathbb{Z}_{>0}$，且 $a \not\equiv 0 \pmod m$，称 $ax \equiv b \pmod m$ 为模 $m$ 的**线性同余式**。
+> 设 $a, b \in \mathbb{Z}$，$m \in \mathbb{Z}_{\text{>}0}$，且 $a \not\equiv 0 \pmod m$，称 $ax \equiv b \pmod m$ 为模 $m$ 的**线性同余式**。
 
 ## 可解条件与解数
 
