@@ -88,7 +88,7 @@ draft: false
 ## 字体说明
 
 - **JetBrains Mono**：本地优先。`src/styles/global.css` 顶部用 `@font-face` 的 `local(...)` 先找本地安装的字体，找不到再回退到 `public/fonts/jetbrains-mono/*.woff2`。代码统一用 `var(--font-mono)`。
-- **Noto Serif SC**：`public/fonts/noto-serif-sc-display.woff2` 是**仅含显示字符的子集**（Google Fonts `text=` 生成，当前 508 字）。新增标题用到了新汉字后，需要重新生成子集，否则会回退到系统宋体。
+- **Noto Serif SC**：`public/fonts/noto-serif-sc-display.woff2` 是**仅含显示字符的子集**（Google Fonts `text=` 生成，当前 508 字）。新增标题用到了新汉字后，需要重新生成子集，否则会回退到系统宋体。必须用固定字重 `wght@500` 生成静态字体；可变字体 `wght@400..600` 会让个别字显示成不同粗细。
 
 ## 部署到 Vercel
 

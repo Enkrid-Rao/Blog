@@ -92,7 +92,7 @@ npm run preview                                 # 预览生产构建
 - **`overrides.vite = ^7.3.8`** 必须保留（防 vitefu 拉 Vite 8）。
 - **markdown 数学**：`unified({...})`（`@astrojs/markdown-remark`），不是旧的 `markdown.remarkPlugins`。
 - **zod**：`import { z } from 'astro/zod'`。
-- **字体子集**：新增显示用汉字后要重新生成 `public/fonts/noto-serif-sc-display.woff2`（Google Fonts `text=`，`wght@400..600`）。遍历全部 85 条路由、用实际渲染元素（`font-family` 含 `Noto Serif SC Display`）提取字符，当前 508 字。
+- **字体子集**：新增显示用汉字后要重新生成 `public/fonts/noto-serif-sc-display.woff2`（Google Fonts `text=`，**固定字重 `wght@500`**）。遍历全部 85 条路由、用实际渲染元素（`font-family` 含 `Noto Serif SC Display`）提取字符，当前 508 字。**不要用 `wght@400..600` 可变字体**：其默认轴值是 200，浏览器按 CSS 的 400–600 渲染时个别字（如「系」「则运」）会显示成不同粗细；固定字重静态字体（92 KB，比可变 181 KB 还小一半）无此问题。
 - **中文标签路由**：`getStaticPaths` 传原始中文，链接用 `encodeURIComponent`；构建产物是 `dist/tags/数论/index.html`，`/tags/%E6%95%B0%E8%AE%BA/` 可访问。
 - **笔记公式写法**：符号和短表达式用 `$...$`；独立单式用 `$$...$$`；多步推导用 `$$\begin{aligned}...\end{aligned}$$` 并以 `&=` 对齐；分段函数用 `cases`。定理陈述和证明步骤放回正文，不要把整段中文塞进 `\text{}`；避免 `equation*`、单式外层 `gathered`、`\tag`。
 - **旧 URL 301**：`vercel.json` 的 source 不带尾斜杠；`trailingSlash: false` 会先把带斜杠的请求归一化，再匹配。旧站 27 页 = 首页（不跳）+ 26 条映射。
