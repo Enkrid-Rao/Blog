@@ -25,7 +25,7 @@
 - **页头搜索按钮**、**页脚新增入口**（归档 / 标签 / 使用说明 / 搜索）、**笔记页脚标签可点**。
 - **JSON-LD**：`BaseLayout` 支持 `jsonLd` prop；首页 `WebSite`、笔记 `TechArticle`、随笔 `BlogPosting`。
 - **样式**：新增集中在 `src/styles/pages.css` 与 `src/styles/search.css`；未改三主题令牌和既有页面结构。
-- **字体子集**：重新生成 `public/fonts/noto-serif-sc-display.woff2`，覆盖 245 个显示字符（新增标签/归档/使用说明/搜索等标题用字 + 数字标点）。
+- **字体子集**：重新生成 `public/fonts/noto-serif-sc-display-v2.woff2`，覆盖 245 个显示字符（新增标签/归档/使用说明/搜索等标题用字 + 数字标点）。
 - **清理**：`site/` 已 `git rm -r --cached`（本地文件保留，`.gitignore` 加了 `site/`）；删除根目录 VitePress 遗留 `index.md`；卸载未使用的 `@fontsource/jetbrains-mono`。
 - **旧链接 301**：`vercel.json` 增加 26 条旧中文路径映射，覆盖旧站 27 个页面（首页不跳）。
 
@@ -92,7 +92,7 @@ npm run preview                                 # 预览生产构建
 - **`overrides.vite = ^7.3.8`** 必须保留（防 vitefu 拉 Vite 8）。
 - **markdown 数学**：`unified({...})`（`@astrojs/markdown-remark`），不是旧的 `markdown.remarkPlugins`。
 - **zod**：`import { z } from 'astro/zod'`。
-- **字体子集**：新增显示用汉字后要重新生成 `public/fonts/noto-serif-sc-display.woff2`（Google Fonts `text=`，**固定字重 `wght@500`**）。遍历全部 85 条路由、用实际渲染元素（`font-family` 含 `Noto Serif SC Display`）提取字符，当前 508 字。**不要用 `wght@400..600` 可变字体**：其默认轴值是 200，浏览器按 CSS 的 400–600 渲染时个别字（如「系」「则运」）会显示成不同粗细；固定字重静态字体（92 KB，比可变 181 KB 还小一半）无此问题。
+- **字体子集**：新增显示用汉字后要重新生成 `public/fonts/noto-serif-sc-display-v2.woff2`（Google Fonts `text=`，**固定字重 `wght@500`**）。遍历全部 85 条路由、用实际渲染元素（`font-family` 含 `Noto Serif SC Display`）提取字符，当前 508 字。**不要用 `wght@400..600` 可变字体**：其默认轴值是 200，浏览器按 CSS 的 400–600 渲染时个别字（如「系」「则运」）会显示成不同粗细；固定字重静态字体（92 KB，比可变 181 KB 还小一半）无此问题。**字体文件名带 `-vN` 版本号**：更新子集时递增版本号并同步改 `global.css`，否则浏览器缓存会让访客继续用旧字体（`vercel.json` 的 `/fonts/` 缓存已由 `immutable` 降为 86400 秒）。
 - **中文标签路由**：`getStaticPaths` 传原始中文，链接用 `encodeURIComponent`；构建产物是 `dist/tags/数论/index.html`，`/tags/%E6%95%B0%E8%AE%BA/` 可访问。
 - **笔记公式写法**：符号和短表达式用 `$...$`；独立单式用 `$$...$$`；多步推导用 `$$\begin{aligned}...\end{aligned}$$` 并以 `&=` 对齐；分段函数用 `cases`。定理陈述和证明步骤放回正文，不要把整段中文塞进 `\text{}`；避免 `equation*`、单式外层 `gathered`、`\tag`。
 - **旧 URL 301**：`vercel.json` 的 source 不带尾斜杠；`trailingSlash: false` 会先把带斜杠的请求归一化，再匹配。旧站 27 页 = 首页（不跳）+ 26 条映射。
