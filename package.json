@@ -27,6 +27,7 @@
     "typescript": "^6.0.3"
   },
   "overrides": {
-    "vite": "^7.3.8"
+    "vite": "^7.3.8",
+    "katex": "^0.19.1"
   }
 }

@@ -7,7 +7,7 @@
 ## 技术栈
 
 - **框架**：Astro 6（静态输出）+ TypeScript + 原生 CSS（无 Tailwind）
-- **数学渲染**：KaTeX（构建时 `remark-math` + `rehype-katex`）
+- **数学渲染**：KaTeX（构建时 `remark-math` + `rehype-katex`）；`package.json` 的 `overrides.katex` 锁定 0.19.1，必须与根依赖一致，否则 `rehype-katex` 会拉入 0.16.47，生成的旧 class（`base`/`sizing`）与新版 CSS（`katex-base`/`katex-sizing`）不匹配，导致下标、分式等缩放样式失效。
 - **搜索**：构建时生成 `search-index.json`，浏览器内匹配，⌘K / Ctrl+K 打开，无第三方搜索库
 - **字体**：JetBrains Mono（本地优先）、Noto Serif SC（显示子集）、Inter、Instrument Serif
 - **部署**：Vercel 静态（`outputDirectory: dist`）

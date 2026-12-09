@@ -90,7 +90,7 @@ npm run preview                                 # 预览生产构建
 
 - **Astro 锁 6.4.8**：本机 Node 22.22.2，Astro 7 需要 `>=22.23.4` 会 EBADENGINE，**不要升 7**。
 - **`overrides.vite = ^7.3.8`** 必须保留（防 vitefu 拉 Vite 8）。
-- **markdown 数学**：`unified({...})`（`@astrojs/markdown-remark`），不是旧的 `markdown.remarkPlugins`。
+- **markdown 数学**：`unified({...})`（`@astrojs/markdown-remark`），不是旧的 `markdown.remarkPlugins`。**`overrides.katex = ^0.19.1` 必须保留**：`rehype-katex@7` 自身依赖 `katex@^0.16`，不覆盖会装出 0.16.47，生成的旧 class（`base`/`sizing`/`strut`）与根 katex 0.19 的 CSS（`katex-base`/`katex-sizing`/`katex-strut`）对不上，下标和分式的字号缩放全部失效（表现为 `u_0` 的 0 不掉下来、下标符号偏高）。改依赖后要清 `node_modules/.astro` 与 `node_modules/.vite` 再 build，否则旧产物残留。
 - **zod**：`import { z } from 'astro/zod'`。
 - **字体子集**：新增显示用汉字后要重新生成 `public/fonts/noto-serif-sc-display-v2.woff2`（Google Fonts `text=`，**固定字重 `wght@500`**）。遍历全部 85 条路由、用实际渲染元素（`font-family` 含 `Noto Serif SC Display`）提取字符，当前 508 字。**不要用 `wght@400..600` 可变字体**：其默认轴值是 200，浏览器按 CSS 的 400–600 渲染时个别字（如「系」「则运」）会显示成不同粗细；固定字重静态字体（92 KB，比可变 181 KB 还小一半）无此问题。**字体文件名带 `-vN` 版本号**：更新子集时递增版本号并同步改 `global.css`，否则浏览器缓存会让访客继续用旧字体（`vercel.json` 的 `/fonts/` 缓存已由 `immutable` 降为 86400 秒）。
 - **中文标签路由**：`getStaticPaths` 传原始中文，链接用 `encodeURIComponent`；构建产物是 `dist/tags/数论/index.html`，`/tags/%E6%95%B0%E8%AE%BA/` 可访问。
